@@ -19,6 +19,17 @@
     </properties>
 
     <dependencies>
+        <dependency>
+            <groupId>jakarta.json</groupId>
+            <artifactId>jakarta.json-api</artifactId>
+            <version>2.1.3</version>
+        </dependency>
+        <dependency>
+            <groupId>org.eclipse.parsson</groupId>
+            <artifactId>parsson</artifactId>
+            <version>1.1.9</version>
+            <scope>runtime</scope>
+        </dependency>
         <!-- Increment 001 examples live entirely in tests, so FreeMarker is test-scoped. -->
         <dependency>
             <groupId>org.freemarker</groupId>

@@ -12,6 +12,14 @@ The implementation follows the [accepted Test Plan](documentation/test-plans/001
 
 From the repository root, check that `mvn -version` reports Java 21, then run `mvn -B clean test`. All examples live under `src/test/java`. Apache FreeMarker 2.3.35 and JUnit Jupiter 5.14.5 are test-scoped. The build pins Maven Compiler Plugin 3.13.0 (release 21) and Surefire 3.5.6. See [engineering instructions](AGENTS.md).
 
+## Increment 002 — ProcessingFunction Foundation
+
+**Mark Hunter, Solution Architect, accepted Candidate 003 on 16 December 2026 and closed F1–F5.** Acceptance covers Increment 002 only. Production suitability for Harmonia integration remains open.
+
+The foundation supports direct Java execution and validated invocation through an exact Topic registry, independently of FreeMarker, CDI, Harmonia and HCIM. Candidate 003 preserves the public contracts and conforms to D1–D6 in the [design](documentation/design/processing-function-foundation.md). All 55 vectors across 19 groups met the [Test Plan](documentation/test-plans/002-processing-function-foundation.md). The combined suite passed all 93 cases, including 38 Increment 001 regressions, with zero failures, errors or skips.
+
+See the [Test Report and retained snapshot details](documentation/test-reports/002-processing-function-foundation.md), [corrective verification matrix](documentation/test-reports/002-processing-function-foundation-correction-matrix.md) and [final verification report](documentation/test-reports/002-processing-function-foundation-candidate-003-review.md). Increment 003 awaits architectural discussion and separate implementation authorisation.
+
 ## Proposed roadmap
 
 | Increment | Scope |

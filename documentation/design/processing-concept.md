@@ -39,41 +39,8 @@ FreeMarker is one candidate. Its suitability remains open and a negative assessm
 
 ## Common callable capability
 
-Both mechanisms would use a common ProcessingFunction framework. Each function must also be directly callable from Java and independent of the interpreter.
+The [Increment 002 foundation](processing-function-foundation.md) defines the common Java contract for both candidate mechanisms. Each ProcessingFunction supplies its immutable definition. Its default name comes from that definition. The registry retains the validated definition at registration and resolves exact Topics. Identity and definition must remain stable while registered. Distinct version Topics can coexist. Any future mapping from a method name to a Topic remains open.
 
-```java
-public interface ProcessingFunction {
+The invoker takes an independent immutable snapshot in ascending numerical position order, validates positions and declared JSON or XML syntax, passes that same snapshot to the function and checks the required serialised result. XML must be namespace-aware and free of DOCTYPE declarations. Functions decide information semantics. Failure classification follows the invocation phase. A nested resolution or validation exception thrown during execution counts as an execution failure to the outer invoker. Completed effects may survive failure. Java callers can also call execute directly and assume responsibility for validation.
 
-    Topic getFunctionName();
-
-    String execute(Map<Integer, String> parameterSet);
-}
-```
-
-Parameter values and returned information are serialised JSON or XML. Functions receive no explicit Harmonia execution machinery or execution context. CDI could later provide additional services where needed.
-
-## Discoverable invocation contract
-
-A separate definition describes the capability and the information a caller must supply and can expect back.
-
-```java
-public class ProcessingFunctionDefinition {
-
-    Topic functionName;
-    String description;
-
-    Map<Integer, FunctionParameter> parameters;
-
-    Topic returnStructure;
-}
-
-public class FunctionParameter {
-
-    String parameterName;
-    Topic parameterConcept;
-    Topic parameterStructure;
-    boolean mandatory;
-}
-```
-
-Registration, naming (including how a method name relates to a function Topic), version resolution and failure semantics remain open. Observations about FreeMarker exceptions and Java callbacks will inform those decisions.
+The [Test Plan](../test-plans/002-processing-function-foundation.md) covers this foundation in isolation. Neither candidate ActionBody, method invocation mapping, interpreter adaptation nor service integration is part of Increment 002.
